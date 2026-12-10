@@ -1,0 +1,18 @@
+# Failure alert template. Any unit with OnFailure=edge-onfailure@%n.service starts this with the
+# failed unit's name as %i.
+#
+# On the real box this runs a small Python notifier: it adds the unit's last journal lines and sends
+# an ntfy push plus an email. The curl line below is a minimal stand-in that sends just the push.
+#
+# Put your ntfy URL in ~/.config/edge/ntfy.env (chmod 600), for example:
+#   NTFY_URL=https://ntfy.sh/<your-secret-topic>
+# Treat the topic like a password: anyone who knows it can read and post to it.
+[Unit]
+Description=Push an alert when %i fails
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/edge
+EnvironmentFile=%h/.config/edge/ntfy.env
+ExecStart=/usr/bin/curl -fsS -m 10 -H "Title: %i failed" -H "Priority: 4" -d "%i failed on %H. Check: journalctl --user -u %i" ${NTFY_URL}
+TimeoutStartSec=60

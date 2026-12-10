@@ -1,0 +1,137 @@
+{
+ "unit": "edge-qwen4.service",
+ "runs": 3,
+ "n_predict": 256,
+ "parallel": 4,
+ "cold_load_s": 42.1,
+ "single": [
+  {
+   "prompt_n": 493,
+   "prompt_tok_s": 397.1,
+   "gen_n": 256,
+   "gen_tok_s": 25.83
+  },
+  {
+   "prompt_n": 493,
+   "prompt_tok_s": 391.1,
+   "gen_n": 256,
+   "gen_tok_s": 25.78
+  },
+  {
+   "prompt_n": 493,
+   "prompt_tok_s": 391.4,
+   "gen_n": 256,
+   "gen_tok_s": 25.84
+  }
+ ],
+ "parallel_runs": [
+  {
+   "requests": 4,
+   "gen_tokens": 1024,
+   "wall_s": 22.6,
+   "aggregate_gen_tok_s": 45.3,
+   "per_stream_gen_tok_s": [
+    14.12,
+    14.12,
+    14.29,
+    14.29
+   ]
+  },
+  {
+   "requests": 4,
+   "gen_tokens": 1024,
+   "wall_s": 22.4,
+   "aggregate_gen_tok_s": 45.7,
+   "per_stream_gen_tok_s": [
+    14.26,
+    14.26,
+    14.26,
+    14.26
+   ]
+  },
+  {
+   "requests": 4,
+   "gen_tokens": 1024,
+   "wall_s": 22.4,
+   "aggregate_gen_tok_s": 45.7,
+   "per_stream_gen_tok_s": [
+    14.24,
+    14.24,
+    14.24,
+    14.24
+   ]
+  }
+ ],
+ "stop_s": 4.7,
+ "unit_active_after": false,
+ "marks": [
+  {
+   "t": 1796875805.4961753,
+   "label": "idle-before-load"
+  },
+  {
+   "t": 1796875847.5696063,
+   "label": "loaded"
+  },
+  {
+   "t": 1796875852.572152,
+   "label": "idle-loaded"
+  },
+  {
+   "t": 1796875864.0745063,
+   "label": "single-0-start"
+  },
+  {
+   "t": 1796875875.1920729,
+   "label": "single-0-end"
+  },
+  {
+   "t": 1796875875.1952922,
+   "label": "single-1-start"
+  },
+  {
+   "t": 1796875886.3509855,
+   "label": "single-1-end"
+  },
+  {
+   "t": 1796875886.3541825,
+   "label": "single-2-start"
+  },
+  {
+   "t": 1796875897.4889674,
+   "label": "single-2-end"
+  },
+  {
+   "t": 1796875897.4924276,
+   "label": "parallel-0-start"
+  },
+  {
+   "t": 1796875920.0814157,
+   "label": "parallel-0-end"
+  },
+  {
+   "t": 1796875920.0848672,
+   "label": "parallel-1-start"
+  },
+  {
+   "t": 1796875942.4970138,
+   "label": "parallel-1-end"
+  },
+  {
+   "t": 1796875942.4994402,
+   "label": "parallel-2-start"
+  },
+  {
+   "t": 1796875964.8861122,
+   "label": "parallel-2-end"
+  },
+  {
+   "t": 1796875969.6288824,
+   "label": "stopped"
+  },
+  {
+   "t": 1796875974.6339393,
+   "label": "idle-after-stop"
+  }
+ ]
+}

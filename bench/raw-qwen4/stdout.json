@@ -1,0 +1,67 @@
+{
+ "unit": "edge-qwen4.service",
+ "runs": 3,
+ "n_predict": 256,
+ "parallel": 4,
+ "cold_load_s": 42.1,
+ "single": [
+  {
+   "prompt_n": 493,
+   "prompt_tok_s": 397.1,
+   "gen_n": 256,
+   "gen_tok_s": 25.83
+  },
+  {
+   "prompt_n": 493,
+   "prompt_tok_s": 391.1,
+   "gen_n": 256,
+   "gen_tok_s": 25.78
+  },
+  {
+   "prompt_n": 493,
+   "prompt_tok_s": 391.4,
+   "gen_n": 256,
+   "gen_tok_s": 25.84
+  }
+ ],
+ "parallel_runs": [
+  {
+   "requests": 4,
+   "gen_tokens": 1024,
+   "wall_s": 22.6,
+   "aggregate_gen_tok_s": 45.3,
+   "per_stream_gen_tok_s": [
+    14.12,
+    14.12,
+    14.29,
+    14.29
+   ]
+  },
+  {
+   "requests": 4,
+   "gen_tokens": 1024,
+   "wall_s": 22.4,
+   "aggregate_gen_tok_s": 45.7,
+   "per_stream_gen_tok_s": [
+    14.26,
+    14.26,
+    14.26,
+    14.26
+   ]
+  },
+  {
+   "requests": 4,
+   "gen_tokens": 1024,
+   "wall_s": 22.4,
+   "aggregate_gen_tok_s": 45.7,
+   "per_stream_gen_tok_s": [
+    14.24,
+    14.24,
+    14.24,
+    14.24
+   ]
+  }
+ ],
+ "stop_s": 4.7,
+ "unit_active_after": false
+}

@@ -1,0 +1,52 @@
+{
+ "idle, no model": {
+  "samples": 10,
+  "ram_used_mb_max": 14018,
+  "gpu_load_pct_mean": 0,
+  "gpu_soc_w_mean": 3.6,
+  "cpu_cv_w_mean": 1.0,
+  "sys5v_w_mean": 5.0,
+  "rails_sum_w_mean": 9.6,
+  "rails_sum_w_max": 10.2
+ },
+ "loaded, incl. warm-up request": {
+  "samples": 10,
+  "ram_used_mb_max": 42810,
+  "gpu_load_pct_mean": 82,
+  "gpu_soc_w_mean": 13.9,
+  "cpu_cv_w_mean": 1.2,
+  "sys5v_w_mean": 8.5,
+  "rails_sum_w_mean": 23.6,
+  "rails_sum_w_max": 25.3
+ },
+ "single-stream generation": {
+  "samples": 65,
+  "ram_used_mb_max": 42824,
+  "gpu_load_pct_mean": 94,
+  "gpu_soc_w_mean": 15.2,
+  "cpu_cv_w_mean": 0.9,
+  "sys5v_w_mean": 9.1,
+  "rails_sum_w_mean": 25.3,
+  "rails_sum_w_max": 26.6
+ },
+ "4 parallel requests": {
+  "samples": 132,
+  "ram_used_mb_max": 44465,
+  "gpu_load_pct_mean": 92,
+  "gpu_soc_w_mean": 17.2,
+  "cpu_cv_w_mean": 1.1,
+  "sys5v_w_mean": 9.1,
+  "rails_sum_w_mean": 27.5,
+  "rails_sum_w_max": 30.0
+ },
+ "after stop": {
+  "samples": 9,
+  "ram_used_mb_max": 13636,
+  "gpu_load_pct_mean": 0,
+  "gpu_soc_w_mean": 3.6,
+  "cpu_cv_w_mean": 0.8,
+  "sys5v_w_mean": 5.0,
+  "rails_sum_w_mean": 9.4,
+  "rails_sum_w_max": 9.8
+ }
+}

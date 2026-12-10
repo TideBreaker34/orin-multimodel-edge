@@ -1,0 +1,22 @@
+[Unit]
+Description=Qwen4-35B-A3B Q4_K_M dataset generator, runs alone :11522 (on demand; start guard refuses if unsafe)
+After=network-online.target
+Wants=network-online.target
+OnFailure=edge-onfailure@%n.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/edge
+Environment=LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/lib/aarch64-linux-gnu/tegra:/usr/lib/aarch64-linux-gnu/tegra-egl
+Environment=LLAMA_ARG_CACHE_TYPE_K=q8_0
+Environment=LLAMA_ARG_CACHE_TYPE_V=q8_0
+
+ExecStartPre=/usr/bin/python3 -I %h/edge/bin/model-guard qwen4
+ExecStart=%h/llama.cpp-new/build/bin/llama-server --model %h/models/Qwen4-35B-A3B-Q4_K_M.gguf --alias qwen4-35b-a3b-q4_k_m --host 127.0.0.1 --port 11522 --ctx-size 32768 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0 --presence-penalty 0 --parallel 4 --gpu-layers all --flash-attn on --jinja --no-ui --slots --perf --log-verbosity 3 --cors-origins http://127.0.0.1:11522 --no-cors-credentials
+TimeoutStartSec=400
+TimeoutStopSec=90
+KillMode=control-group
+Restart=no
+UMask=0077
+NoNewPrivileges=yes
+LimitNOFILE=8192
