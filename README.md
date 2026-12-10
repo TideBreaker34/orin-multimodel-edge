@@ -1,6 +1,6 @@
-# Three LLMs, one Jetson AGX Orin 64 GB, 50 W
+# Qwen4 / Qwen3.6 / Gemma 4 + ComfyUI on one Jetson AGX Orin 64GB at 50W
 
-Notes from running three llama.cpp model servers on a single Jetson AGX Orin 64 GB developer kit, next to an image-generation stack (ComfyUI) that shares the same GPU, unattended, on a schedule.
+Configs, start guard and benchmarks from running three llama.cpp model servers on a single Jetson AGX Orin 64 GB developer kit, next to an image-generation stack (ComfyUI) that shares the same GPU, unattended, on a schedule.
 
 Everything here comes from configs that run on the box, or from numbers measured on it. Numbers that were not measured are marked as such. The example configs in `configs/` are sanitized copies of the real ones; the paths are generic.
 
